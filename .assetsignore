@@ -11,3 +11,6 @@ README.md
 src
 migrations
 wrangler.jsonc
+.wrangler
+Thumbs.db
+img/Thumbs.db
