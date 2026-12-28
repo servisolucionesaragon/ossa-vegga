@@ -184,6 +184,17 @@ python -m http.server 8000
 
 Luego abrir http://localhost:8000 (landing) o http://localhost:8000/calculadora/ (calculadora).
 
+## Modo mantenimiento
+
+Mientras el sitio esté en mantenimiento, **todas las rutas** muestran la página `mantenimiento/index.html` (logo con dos engranajes girando y el mensaje "Temporalmente fuera de servicio"). La API (`/api/*`) y las imágenes siguen disponibles.
+
+Se controla con la variable `MODO_MANTENIMIENTO` en `wrangler.jsonc`:
+
+- `"on"`: muestra la página de mantenimiento en todo el sitio.
+- `"off"`: muestra el sitio normal.
+
+Para cambiarla, edita el valor, haz `git push origin main` y ejecuta `npx.cmd wrangler deploy` si el despliegue automático no ha terminado.
+
 ## Configuración de Cloudflare
 
 Necesita, en la cuenta de Cloudflare del proyecto:
