@@ -473,8 +473,10 @@ async function api(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    // Página temporal de fuera de servicio en la raíz (env.MODO_MANTENIMIENTO = "on" en wrangler.jsonc)
-    if (url.pathname === '/' && env.MODO_MANTENIMIENTO === 'on') {
+    // Modo mantenimiento (env.MODO_MANTENIMIENTO = "on" en wrangler.jsonc): todas las páginas muestran
+    // solo la página de mantenimiento, sin menú. La API, las imágenes y la propia página siguen disponibles.
+    if (env.MODO_MANTENIMIENTO === 'on' && !url.pathname.startsWith('/api/') &&
+        !url.pathname.startsWith('/img/') && !url.pathname.startsWith('/mantenimiento/')) {
       return env.ASSETS.fetch(new Request(new URL('/mantenimiento/index.html', url), request));
     }
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
