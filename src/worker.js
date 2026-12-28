@@ -477,7 +477,7 @@ export default {
     // solo la página de mantenimiento, sin menú. La API, las imágenes y la propia página siguen disponibles.
     if (env.MODO_MANTENIMIENTO === 'on' && !url.pathname.startsWith('/api/') &&
         !url.pathname.startsWith('/img/') && !url.pathname.startsWith('/mantenimiento/')) {
-      return env.ASSETS.fetch(new Request(new URL('/mantenimiento/index.html', url), request));
+      return env.ASSETS.fetch(new Request(new URL('/mantenimiento/', url), request));
     }
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     try {
