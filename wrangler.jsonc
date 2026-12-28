@@ -6,7 +6,10 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/"]
+  },
+  "vars": {
+    "MODO_MANTENIMIENTO": "on"
   },
   "d1_databases": [
     {

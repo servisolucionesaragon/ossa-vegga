@@ -473,6 +473,10 @@ async function api(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // Página temporal de fuera de servicio en la raíz (env.MODO_MANTENIMIENTO = "on" en wrangler.jsonc)
+    if (url.pathname === '/' && env.MODO_MANTENIMIENTO === 'on') {
+      return env.ASSETS.fetch(new Request(new URL('/mantenimiento/index.html', url), request));
+    }
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     try {
       return await api(request, env, url);
